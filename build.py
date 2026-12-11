@@ -27,18 +27,18 @@ HIGH_HONORS = [
     "EXCEPTIONAL MERIT", "MEDAL FOR MERIT", "PURPLE SHIELD MEDAL",
 ]
 
-def soda(dataset, params, geojson=False):
+def soda(dataset, params, geojson=False, timeout=120):
     """Fetch from a SODA endpoint with basic retry."""
     ext = "geojson" if geojson else "json"
     url = f"{BASE}/{dataset}.{ext}?" + urllib.parse.urlencode(params)
     for attempt in range(4):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "nypd-profiles-build/1.0"})
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.load(r)
         except Exception as e:
             print(f"  retry {attempt+1} ({e})")
-            time.sleep(3 * (attempt + 1))
+            time.sleep(10 * (attempt + 1))
     raise RuntimeError(f"failed: {url}")
 
 def to_int(v):
@@ -94,12 +94,13 @@ print(f"     {len(honor_rows):,} high-honor awards")
 
 # --------------------------------------------------------------------------
 print("4/9  Training aggregate…")
-training_agg = soda("n3mp-t5uj", {"$select": "training,count(*) as n", "$group": "training", "$order": "n desc", "$limit": 60})
+training_agg = soda("n3mp-t5uj", {"$select": "training,count(*) as n", "$group": "training", "$order": "n desc", "$limit": 60},
+                    timeout=300)  # group-by over ~12.7M rows; Socrata takes ~100s+ on a cold cache
 training_summary = [{"training": t["training"], "n": to_int(t["n"])} for t in training_agg if t.get("training")]
 
 # exact row counts for the source-datasets table (the two live-only tables + training total)
 def count_of(ds):
-    r = soda(ds, {"$select": "count(*) as n"})
+    r = soda(ds, {"$select": "count(*) as n"}, timeout=300)
     return to_int(r[0].get("n")) if r else 0
 print("     source row counts…")
 title_history_rows = count_of("sh6y-4tgb")

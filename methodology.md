@@ -80,7 +80,7 @@ To rebuild: `python3 build.py` (standard library only, no API token required).
   stopped participating.
 - **A substantiated allegation may bring no penalty.** The board investigates; the NYPD decides the penalty and
   reports it back. Across 15,599 referrals, the most common outcome
-  is **no penalty at all** — 3,183, or 23.2% of referrals with
+  is **no penalty at all** — 3,184, or 23.2% of referrals with
   a reported outcome.
 - **Only serving officers appear.** The complaint tables cover
   99,010 officers, most of whom have left the force. This site shows the

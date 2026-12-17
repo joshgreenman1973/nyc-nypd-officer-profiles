@@ -33,7 +33,7 @@ only. The CCRB is a separate agency with its own case file, published as four mo
 
 | Dataset | ID | Rows | Role in this site |
 |---|---|---|---|
-| Allegations Against Police Officers | `6xgr-kwjq` | 438,518 | Complaint counts per officer; the FADO and disposition charts; per-officer detail (fetched live) |
+| Allegations Against Police Officers | `6xgr-kwjq` | 438,517 | Complaint counts per officer; the FADO and disposition charts; per-officer detail (fetched live) |
 | Police Officers | `2fir-qns4` | 99,010 | The name-and-shield match to the NYPD roster |
 | Complaints Against Police Officers | `2mby-ccnw` | 143,299 | Incident date, precinct and body-camera evidence |
 | Penalties | `keep-pkmh` | 15,596 | What the NYPD did after the board substantiated |
@@ -74,7 +74,7 @@ To rebuild: `python3 build.py` (standard library only, no API token required).
 
 ### Civilian complaints
 
-- **Most allegations are not substantiated.** 438,518 allegations are on
+- **Most allegations are not substantiated.** 438,517 allegations are on
   file; 27,256 (6.2%) were substantiated by
   the board. The largest disposition category is cases closed because the complainant
   stopped participating.
@@ -92,7 +92,7 @@ To rebuild: `python3 build.py` (standard library only, no API token required).
   — there was a recorded encounter to begin with — so this compares two kinds of case, not the
   effect of the camera. Cases closed as withdrawn or uncooperative are excluded from both sides.
 - **The complaint map is by place.** Allegations are counted where the incident
-  occurred. 9,393 allegations carry no precinct and are left
+  occurred. 9,392 allegations carry no precinct and are left
   out. The **121st Precinct** is shown as no-data, not zero: the board has never coded a single
   complaint to it since the precinct was created on Staten Island in 2013.
 
